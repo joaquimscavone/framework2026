@@ -95,6 +95,10 @@ class Route
         return $this;
     }
 
+    public function __toString(){
+        return $this->getUrl();
+    }
+
 
 
 

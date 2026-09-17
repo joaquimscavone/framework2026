@@ -8,6 +8,10 @@ use Fmk\Traits\Singleton;
 class Router{
     use Singleton;
 
+    /**
+     * Summary of routes
+     * @var array Route
+     */
     protected array $routes = [];
     protected static $error404; //página não encontrada;
     protected static $error403; //página não autorizada;
@@ -56,6 +60,18 @@ class Router{
                return $route;
             }
         }
+    }
+
+    public function getRouteByName($name,array $paramns = []){
+        /**
+         * @var Route|null
+         */
+        $route = $this->routes[$name] ?? null;
+
+        if($route){
+            $route->setParamns($paramns);
+        }
+        return $route;
     }
 
     private function checkUri($uri){

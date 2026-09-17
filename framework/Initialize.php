@@ -2,17 +2,25 @@
 
 namespace Fmk;
 
+use Fmk\Traits\Singleton;
+
 
 class Initialize
 {
+    use Singleton;
+
+    protected $default_constants_file =  'configs' . DIRECTORY_SEPARATOR . 'constants.php';
     protected function __construct()
     {
+        $constants = require __DIR__ . DIRECTORY_SEPARATOR . $this->default_constants_file;
+        static::loadConstants($constants);
+        $this->loadRoutes();
+        $this->loadHelpers();
     }
 
     public static function run()
     {
-        $constants = require __DIR__ . DIRECTORY_SEPARATOR . 'configs' . DIRECTORY_SEPARATOR . 'constants.php';
-        static::loadConstants($constants);
+      return static::getInstance();
     }
 
 
@@ -34,6 +42,26 @@ class Initialize
         }
         return $constants;
     }
+
+    public function loadRoutes(){
+        return $this->loadPHPFiles(constant('ROUTES_PATH'));
+    }
+    public function loadHelpers(){
+        if(file_exists(constant('HELPERS_PATH'))){
+            $this->loadPHPFiles(constant('HELPERS_PATH'));
+        }
+        return $this->loadPHPFiles(constant('FMK_HELPERS_PATH'));
+    }
+
+    public function loadPHPFiles($folder){
+        $folder = rtrim($folder,"/");
+        $files = glob($folder.DIRECTORY_SEPARATOR."*.php");
+        foreach($files as $file){
+            require_once $file;
+        }
+    }
+
+
 
 
 }

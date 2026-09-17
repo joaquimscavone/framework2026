@@ -211,7 +211,7 @@
                     <span></span>
                     <span></span>
                 </div>
-                <span>IFTO</span>
+                <span><a href="<?=route('usuarios.listar')?>"><?=config('app.APPLICATION_NAME', 'Minha Aplicação')?></a></span>
             </div>
 
             <div class="hero-copy">

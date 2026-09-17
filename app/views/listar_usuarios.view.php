@@ -260,6 +260,7 @@
             <th>#</th>
             <th>Nome</th>
             <th>E-mail</th>
+            <th>Ações</th>
         </tr>
     </thead>
     <tbody>
@@ -268,6 +269,7 @@
                 <td><?= htmlspecialchars((string) ($usuario['id'] ?? '')) ?></td>
                 <td><?= htmlspecialchars((string) ($usuario['nome'] ?? '')) ?></td>
                 <td><?= htmlspecialchars((string) ($usuario['email'] ?? '')) ?></td>
+                <td><a href="<?=route('usuarios.detalhes',['id'=>$usuario['id']])?>">Editar</a></td>
             </tr>
         <?php endforeach; ?>
     </tbody>
