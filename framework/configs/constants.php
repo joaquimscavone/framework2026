@@ -1,36 +1,47 @@
-<?php 
+<?php
 
 return [
-    
 
-   'APPLICATION_NAME' => 'IFFramework',
 
-   'APP_FOLDER' => 'app',
+    'APPLICATION_NAME' => 'IFFramework',
 
-   'CONFIG_FOLDER' => 'configs', 
+    'APP_FOLDER' => 'app',
 
-    'VIEWS_FOLDER' => 'views',
+    'CONFIG_FOLDER' => 'configs',
 
     'ROUTES_FOLDER' => 'routes',
-    
+
     'HELPERS_FOLDER' => 'helpers',
 
-    'APPLICATION_PATH' => realpath(__DIR__."/../.."),
+    'APPLICATION_PATH' => realpath(__DIR__ . "/../.."),
 
-    'APP_PATH' => '$APPLICATION_PATH'.DIRECTORY_SEPARATOR.'$APP_FOLDER',
+    'APP_PATH' => '$APPLICATION_PATH' . DIRECTORY_SEPARATOR . '$APP_FOLDER',
 
-    'CONFIG_PATH' => '$APP_PATH'.DIRECTORY_SEPARATOR.'$CONFIG_FOLDER',
+    'CONFIG_PATH' => '$APP_PATH' . DIRECTORY_SEPARATOR . '$CONFIG_FOLDER',
 
-    'VIEWS_PATH' => '$APP_PATH'.DIRECTORY_SEPARATOR.'$VIEWS_FOLDER',
 
-    'ROUTES_PATH' => '$APP_PATH'.DIRECTORY_SEPARATOR.'$ROUTES_FOLDER',
 
-    'HELPERS_PATH' => '$APP_PATH'.DIRECTORY_SEPARATOR.'$HELPERS_FOLDER',
+    'ROUTES_PATH' => '$APP_PATH' . DIRECTORY_SEPARATOR . '$ROUTES_FOLDER',
+
+    'HELPERS_PATH' => '$APP_PATH' . DIRECTORY_SEPARATOR . '$HELPERS_FOLDER',
 
     'FMK_FOLDER' => 'framework',
 
-    'FMK_PATH' => '$APPLICATION_PATH'.DIRECTORY_SEPARATOR.'$FMK_FOLDER',
+    'FMK_PATH' => '$APPLICATION_PATH' . DIRECTORY_SEPARATOR . '$FMK_FOLDER',
 
-    'FMK_HELPERS_PATH' => '$FMK_PATH'.DIRECTORY_SEPARATOR.'helpers',
+    'FMK_HELPERS_PATH' => '$FMK_PATH' . DIRECTORY_SEPARATOR . 'helpers',
 
+    //  constants das views
+
+    'VIEWS_FOLDER' => 'views',
+
+    'VIEWS_PATH' => '$APP_PATH' . DIRECTORY_SEPARATOR . '$VIEWS_FOLDER',
+
+    'TEMPLATES_FOLDER' => 'templates',
+
+    'TEMPLATES_PATH' => '$VIEWS_PATH'.DIRECTORY_SEPARATOR.'$TEMPLATES_FOLDER',
+
+    'VIEWS_EXT' => 'view.php',
+
+    'TEMPLATES_EXT' => 'template.php',
 ];

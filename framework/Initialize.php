@@ -2,6 +2,7 @@
 
 namespace Fmk;
 
+use Fmk\Facades\View;
 use Fmk\Traits\Singleton;
 
 
@@ -16,6 +17,9 @@ class Initialize
         static::loadConstants($constants);
         $this->loadRoutes();
         $this->loadHelpers();
+        if(defined('TEMPLATE_DEFAULT')){
+            View::setTemplateDefault(constant('TEMPLATE_DEFAULT'));
+        }
     }
 
     public static function run()
