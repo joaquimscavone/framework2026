@@ -11,12 +11,15 @@ class Initialize
     use Singleton;
 
     protected $default_constants_file =  'configs' . DIRECTORY_SEPARATOR . 'constants.php';
+
+    protected $default_drivers_file = 'configs' . DIRECTORY_SEPARATOR . 'drivers.php';
     protected function __construct()
     {
         $constants = require __DIR__ . DIRECTORY_SEPARATOR . $this->default_constants_file;
         static::loadConstants($constants);
         $this->loadRoutes();
         $this->loadHelpers();
+        $this->loadDrivers();
         if(defined('TEMPLATE_DEFAULT')){
             View::setTemplateDefault(constant('TEMPLATE_DEFAULT'));
         }
@@ -63,6 +66,10 @@ class Initialize
         foreach($files as $file){
             require_once $file;
         }
+    }
+
+    protected function loadDrivers(){
+        defined('DATABASE_DRIVERS') || define('DATABASE_DRIVERS', require __DIR__ .DIRECTORY_SEPARATOR .$this->default_drivers_file);
     }
 
 

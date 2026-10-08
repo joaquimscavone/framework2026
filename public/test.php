@@ -1,9 +1,8 @@
 <?php
 
 
+
 require '../app/application.php';
-$render = view('home');
-$render->valor = "R$ 50,00";
-$render->item1 = "Invent";
-$render->item2 = "Trabalho";
-echo $render;
+use Fmk\Facades\Database\DB;
+$logs = new DB('logs')->exec("SELECT * FROM logs");
+var_dump($logs->fetchAll(PDO::FETCH_ASSOC));

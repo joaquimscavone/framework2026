@@ -1,17 +1,9 @@
 <?php
 return [
 
-    'fd' => 'IFLANCHES',
-
-    'colors' => 
-    [
-        'background' => [
-            'yellow',
-            'red'
-        ],
-
-        'color' => 'white',
-    ]
+    'application_name' => 'IFRestaurantes',
+    
+    'debug' => true,
 
 
 ];

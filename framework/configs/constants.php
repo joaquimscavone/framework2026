@@ -44,4 +44,10 @@ return [
     'VIEWS_EXT' => 'view.php',
 
     'TEMPLATES_EXT' => 'template.php',
+
+    'STORAGE_FOLDER' => 'storage',
+
+    'DATABASE_PATH' => '$APPLICATION_PATH'.DIRECTORY_SEPARATOR.'database',
+
+    'STORAGE_PATH' => '$DATABASE_PATH'.DIRECTORY_SEPARATOR.'$STORAGE_FOLDER',
 ];

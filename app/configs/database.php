@@ -1,11 +1,18 @@
 <?php
 
 return [
-    'DB_NAME' => 'lanchonete',
 
-    'DB_USER' => 'root',
+    'principal' => [
+        'host' => 'db',
+        'dbname' => 'aula',
+        'password' => 'aula123',
+        'user' => 'aluno',
+        'driver' => 'mysql',
+    ],
+    'logs' => [
+        'filename' => 'logs.sqlite',
+        'driver' => 'sqlite',
+    ]
 
-    'DB_PASSWORD' => '',
 
-    
 ];
