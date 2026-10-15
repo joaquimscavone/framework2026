@@ -2,9 +2,10 @@
 
 namespace Fmk\Facades\Database\Drivers;
 
+use Fmk\Facades\Database\Builder;
 use Fmk\Facades\Database\Connection;
-
-abstract class Driver{
+abstract class Driver
+{
 
     protected $sql; //armazena a sql que será executada
     protected $data; //armazena os dados de uma sql;
@@ -15,15 +16,17 @@ abstract class Driver{
 
     protected $connection; //conexão do driver;
 
-    
-    public function __construct($patramaters){
+
+    public function __construct($patramaters)
+    {
         $this->patramaters = array_merge($this->patramaters_default, $patramaters);
     }
-    public function getConnection(){
+    public function getConnection()
+    {
         //$dir = 'sqlite:/[YOUR-PATH]/combadd.sqlite';
 
         //$dbh = new PDO('mysql:host=localhost;dbname=test', $user, $pass);
-        if(is_null($this->connection)){
+        if (is_null($this->connection)) {
             $this->connection = Connection::getConnection(
                 $this->getDsn(),
                 $this->get('username'),
@@ -35,27 +38,112 @@ abstract class Driver{
         return $this->connection;
     }
 
-    abstract protected function getDsn():string;
-    protected function get($name){
+    abstract protected function getDsn(): string;
+    protected function get($name)
+    {
         return $this->patramaters[$name] ?? null;
     }
-
-    public function select($tabela, array $columns = ['*']){
-       $columns = implode(', ',$columns);
-       $this->sql = "SELECT $columns FROM $tabela";
-       return $this;
+    //crud
+    public function insert($tabela, array $data)
+    {
+        $columns = implode(', ', array_keys($data));
+        $values = ":".implode(', :', array_keys($data));
+        $this->sql = "INSERT INTO $tabela ($columns) 
+                     VALUES ($values)";
+        return $this;
+    }
+    /**
+     * Summary of select
+     * @param mixed $tabela
+     * @param array $columns
+     * @param Builder|null $builder
+     * @param array $orders ['column' => 'asc']
+     * @param int|null $limit
+     * @param int|null $offset
+     * @return static
+     */
+    public function select($tabela, array $columns = ['*'], Builder|null $builder = null, array $orders = [], int|null $limit = null, int|null $offset = null )
+    {
+        $columns = implode(', ', $columns);
+        [$where, $wdata] = $this->compilerBuilder($builder);
+        $order = $this->compilerOrder($orders);
+        $limit = $this->compilerLimit($limit,$offset);
+        $this->sql = "SELECT $columns FROM $tabela$where$order$limit;";
+        $this->data = $wdata;
+        return $this;
     }
 
-    public function exec(){
+       public function delete($tabela, Builder|null $builder = null)
+    {
+       
+        [$where, $wdata] = $this->compilerBuilder($builder);
+        $this->sql = "DELETE FROM $tabela$where;";
+        $this->data = $wdata;
+        return $this;
+    }
+
+
+    protected function compilerLimit( int|null $limit = null, int|null $offset = null){
+        if(is_null($limit)){
+            return "";
+        }
+
+        $sql = " LIMIT $limit";
+        return $sql . ((is_null($offset))?"":" OFFSET $offset");
+    }
+    
+    protected function compilerOrder(array $orders){
+        if(empty($orders)){
+            return '';
+        }
+        $sql = " ORDER BY ";
+        $comma = "";
+        foreach($orders as $column => $order){
+            $sql.=$comma.$column;
+            $sql.= (strtoupper($order) ==='DESC')?" DESC":" ASC";
+            $comma = ', ';
+        }
+        return $sql;
+    }
+
+
+    protected function compilerBuilder(Builder|null $builder){
+        if($builder){
+            [$sql, $data] = $builder->compiler();
+            return [" WHERE $sql", $data];
+        }
+        return ['', []];
+    }
+
+
+    public function exec()
+    {
         $stm = $this->getConnection()->prepare($this->sql);
         $stm->execute($this->data);
         return $stm;
     }
 
-    public function execute($sql, $data){
+    public function execute($sql, $data)
+    {
         $this->sql = $sql;
         $this->data = $data;
         return $this->exec();
+    }
+
+    public function getSql(){
+        return $this->sql;
+    }
+
+    public function getData(){
+        return $this->data;
+    }
+
+    public function getSqlPrepare(){
+        $sql = $this->sql;
+        foreach($this->data as $key =>$value){
+            $sql = str_replace(":$key", "'$value'", $sql);
+        }
+        return $sql;
     }
 
 }

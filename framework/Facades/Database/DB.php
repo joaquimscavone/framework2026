@@ -5,7 +5,7 @@ namespace Fmk\Facades\Database;
 
 use Exception;
 use Fmk\Facades\Database\Drivers\Driver;
-
+ 
 class DB{
 
     protected $parameters;
