@@ -47,9 +47,10 @@ abstract class Driver
     public function insert($tabela, array $data)
     {
         $columns = implode(', ', array_keys($data));
-        $values = ":".implode(', :', array_keys($data));
+        $values = ":" . implode(', :', array_keys($data));
         $this->sql = "INSERT INTO $tabela ($columns) 
                      VALUES ($values)";
+        $this->data = $data;
         return $this;
     }
     /**
@@ -62,53 +63,70 @@ abstract class Driver
      * @param int|null $offset
      * @return static
      */
-    public function select($tabela, array $columns = ['*'], Builder|null $builder = null, array $orders = [], int|null $limit = null, int|null $offset = null )
+    public function select($tabela, array $columns = ['*'], Builder|null $builder = null, array $orders = [], int|null $limit = null, int|null $offset = null)
     {
         $columns = implode(', ', $columns);
         [$where, $wdata] = $this->compilerBuilder($builder);
         $order = $this->compilerOrder($orders);
-        $limit = $this->compilerLimit($limit,$offset);
+        $limit = $this->compilerLimit($limit, $offset);
         $this->sql = "SELECT $columns FROM $tabela$where$order$limit;";
         $this->data = $wdata;
         return $this;
     }
 
-       public function delete($tabela, Builder|null $builder = null)
+    public function delete($tabela, Builder|null $builder = null)
     {
-       
+
         [$where, $wdata] = $this->compilerBuilder($builder);
         $this->sql = "DELETE FROM $tabela$where;";
         $this->data = $wdata;
         return $this;
     }
 
+    public function update($tabela, array $values, Builder|null $builder = null)
+    {
+        $sql = "UPDATE $tabela SET";
+        $comma = " ";
+        foreach($values as $key => $value){
+            $sql.="$comma $key = :$key";
+            $comma = ", ";
+        }
+        [$where, $wdata] = $this->compilerBuilder($builder);
+        $this->sql = "$sql $where;";
+        $this->data = array_merge($wdata, $values);
+        return $this;
+    }
 
-    protected function compilerLimit( int|null $limit = null, int|null $offset = null){
-        if(is_null($limit)){
+
+    protected function compilerLimit(int|null $limit = null, int|null $offset = null)
+    {
+        if (is_null($limit)) {
             return "";
         }
 
         $sql = " LIMIT $limit";
-        return $sql . ((is_null($offset))?"":" OFFSET $offset");
+        return $sql . ((is_null($offset)) ? "" : " OFFSET $offset");
     }
-    
-    protected function compilerOrder(array $orders){
-        if(empty($orders)){
+
+    protected function compilerOrder(array $orders)
+    {
+        if (empty($orders)) {
             return '';
         }
         $sql = " ORDER BY ";
         $comma = "";
-        foreach($orders as $column => $order){
-            $sql.=$comma.$column;
-            $sql.= (strtoupper($order) ==='DESC')?" DESC":" ASC";
+        foreach ($orders as $column => $order) {
+            $sql .= $comma . $column;
+            $sql .= (strtoupper($order) === 'DESC') ? " DESC" : " ASC";
             $comma = ', ';
         }
         return $sql;
     }
 
 
-    protected function compilerBuilder(Builder|null $builder){
-        if($builder){
+    protected function compilerBuilder(Builder|null $builder)
+    {
+        if ($builder && !$builder->empty()) {
             [$sql, $data] = $builder->compiler();
             return [" WHERE $sql", $data];
         }
@@ -130,20 +148,27 @@ abstract class Driver
         return $this->exec();
     }
 
-    public function getSql(){
+    public function getSql()
+    {
         return $this->sql;
     }
 
-    public function getData(){
+    public function getData()
+    {
         return $this->data;
     }
 
-    public function getSqlPrepare(){
+    public function getSqlPrepare()
+    {
         $sql = $this->sql;
-        foreach($this->data as $key =>$value){
+        foreach ($this->data as $key => $value) {
             $sql = str_replace(":$key", "'$value'", $sql);
         }
         return $sql;
+    }
+
+    public function lastInsertId($tabela){
+        return $this->getConnection()->lastInsertId($tabela);
     }
 
 }

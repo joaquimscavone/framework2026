@@ -12,5 +12,6 @@ return [
     'logs' => [
         'filename' => 'logs.sqlite',
         'driver' => 'sqlite',
-    ]
+    ],
+    'connection_default' => 'principal'
 ];

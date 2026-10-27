@@ -21,9 +21,6 @@ class DB{
         }
         $this->parameters = $parameters;
     }
-    public static function table($table_name){
-          
-    }
 
     public function getDriver():Driver{
         $drivers = constant('DATABASE_DRIVERS');
@@ -33,6 +30,10 @@ class DB{
 
     public function exec($sql, array $data = []){
        return $this->getDriver()->execute($sql,$data);
+    }
+
+    public function table($table_name){
+        return new Query($this->getDriver(), $table_name);
     }
 }
 

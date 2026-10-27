@@ -68,4 +68,8 @@ class Builder
         return [implode(' ', $sql), $data];
         //where nome like 
     }
+
+    public function empty(){
+        return empty($this->wheres);
+    }
 }
