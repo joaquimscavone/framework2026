@@ -4,7 +4,7 @@ return [
 
     'principal' => [
         'host' => 'db',
-        'dbname' => 'aula',
+        'dbname' => 'restaurante',
         'password' => 'aula123',
         'username' => 'aluno',
         'driver' => 'mysql',

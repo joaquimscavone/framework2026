@@ -4,22 +4,31 @@ namespace Fmk\Facades\Database;
 
 use Exception;
 use Fmk\Facades\Database\Drivers\Driver;
+use Fmk\Facades\Model;
 use PDO;
 
 class Query
 {
     protected Driver $driver;
     protected $tabela;
+    protected $class;
     protected Builder $builder;
     protected $limit;
     protected $offset;
     protected $orders = [];
     protected $columns = ['*'];
 
+    protected $callback; 
+
+
     public function __construct(Driver $driver, $tabela)
     {
         $this->driver = $driver;
         $this->tabela = $tabela;
+        if(class_exists($tabela) && is_subclass_of($tabela, Model::class)){
+            $this->class = $tabela;
+            $this->tabela = $tabela::getTableName();
+        }
         $this->builder = new Builder();
     }
 
@@ -33,6 +42,9 @@ class Query
             $this->limit,
             $this->offset,
         )->exec();
+        if($this->class){
+            return $stm->fetchAll(PDO::FETCH_CLASS, $this->class);
+        }
         return $stm->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -45,6 +57,9 @@ class Query
             1,
             $this->offset,
         )->exec();
+        if($this->class){
+            return $stm->fetchObject($this->class);
+        }
         return $stm->fetch(PDO::FETCH_ASSOC);
     }
 
@@ -69,7 +84,7 @@ class Query
             )->exec();
         
     }
-    public function delete(array $data){
+    public function delete(){
 
         if($this->builder->empty()){
             throw new Exception('Você não pode fazer um delete sem where!');
@@ -118,6 +133,17 @@ class Query
         return $this;
     }
 
+    public function setCallback($callback){
+        $this->callback = $callback;
+        return $this;
+    }
+
+    public function exec(){
+        if($this->callback){
+            return call_user_func([$this, $this->callback]);
+        }
+        return null;
+    }
   
 
 }
