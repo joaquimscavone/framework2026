@@ -2,12 +2,16 @@
 
 
 require '../app/application.php';
-use App\Models\Atendimento;
-use App\Models\Pessoa;
+ 
 use App\Models\Usuario;
-
-$atendimento = Atendimento::find(32);
-foreach($atendimento->pedidos as $pedido){
-    $total = ($pedido->valor_un * $pedido->quantidade);
-    echo "$pedido->id {$pedido->produto->nome} $pedido->valor_un x $pedido->quantidade ------------- $total <hr/>";
-}
+// Usuario::create([
+//     'email' => 'test@example.com',
+//     'password' => password_hash('password123', PASSWORD_DEFAULT),
+//     'ativo' => 1,
+//     'pessoas_id' => 1,
+//     'cpf' => '12345678900'
+// ]);
+session_start();
+// $_SESSION['user'] = Usuario::find(2);
+$usuario = $_SESSION['user'];
+pre($usuario);

@@ -4,5 +4,8 @@
             "App\\":"app/",
             "Fmk\\":"framework"
         }
+    },
+    "require": {
+        "almasaeed2010/adminlte": "^4.10"
     }
 }

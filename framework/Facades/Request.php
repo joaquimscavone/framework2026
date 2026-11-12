@@ -16,6 +16,7 @@ class Request
 
     protected function __construct()
     {
+        Session::getInstance();
         $this->uri = $_GET[static::requestUriKey()] ?? '/';
         $this->method =
             ($_SERVER['REQUEST_METHOD'] === Methods::GET->value)
@@ -34,10 +35,34 @@ class Request
     {
         $route = Router::getInstance()->getRouterByUri($this->uri,$this->method);
         if ($route) {
-            $route->exec();
+           return $route->exec();
         } else {
             Router::error404();
         }
+    }
+
+    public function input($key)
+    {
+        return $this->data[$key] ?? null;
+    }
+
+    public function all()
+    {
+        return $this->data;
+    }
+
+    public function method()
+    {
+        return $this->method;
+    }
+
+    public function uri()
+    {
+        return $this->uri;
+    }
+
+    public function __get($name){
+        return $this->data[$name] ?? null;
     }
 
 

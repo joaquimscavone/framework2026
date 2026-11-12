@@ -1,9 +1,11 @@
 <?php
 namespace App\Controllers;
 use App\Models\Usuario;
+use Fmk\Facades\Session;
 class ListarUsuariosController{
     public function listar(){
         $usuarios = Usuario::all();
+        Session::set('auth', 'você listou!');
         require_once __DIR__ ."/../views/listar_usuarios.view.php";
     }
 

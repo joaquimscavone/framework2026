@@ -1,4 +1,4 @@
 <?php
 require_once __DIR__."/../app/application.php";
 use Fmk\Facades\Request;
-Request::getInstance()->exec();
+echo Request::getInstance()->exec();

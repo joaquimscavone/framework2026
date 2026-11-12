@@ -3,6 +3,7 @@
 namespace Fmk\Facades;
 
 use Exception;
+use stdClass;
 
 class View
 {
@@ -41,13 +42,19 @@ class View
         if (file_exists($template_path)) {
             $view = clone ($this);
             $view->template = null;
+            $template = new stdClass();
             return $this->getContentViewFile(
                 $template_path,
                 array_merge($data, [
-                    'view' => $view->render()
+                    'view' => $view->render(
+                        array_merge(
+                            $data,
+                            ['template' => &$template]
+                        )
+                    ),
+                    'template' => $template
                 ])
             );
-
         }
         throw new Exception("O template $template_path não foi encontrado!");
     }
