@@ -4,12 +4,14 @@ namespace Fmk\Facades;
 
 use Exception;
 use Fmk\Enums\Methods;
+use Fmk\Traits\Middlewares;
 /**
  * Importações
  * use classe requerida;
  */
 class Route
 {
+    use Middlewares;
     protected string $uri;
     protected $callback;
     protected array $paramns;
@@ -73,8 +75,12 @@ class Route
 
     public function exec(){
        $callback = $this->callback;
-       if(is_array($callback) && class_exists($callback[0])){
+       if(is_array($callback) && class_exists($callback[0]) && is_subclass_of($callback[0], Controller::class)){
             $callback[0] = new $callback[0];
+            $callback[0]->middleware($this->middlewares ?? []);
+            $callback[0]->execMiddlewares();
+       }else{
+            $this->execMiddlewares();
        }
        $this->active = true;
        return call_user_func_array($callback, $this->paramns);
@@ -97,6 +103,12 @@ class Route
 
     public function __toString(){
         return $this->getUrl();
+    }
+
+
+    public function redirect(){
+        header("Location: $this");
+        exit;
     }
 
 

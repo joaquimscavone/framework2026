@@ -2,17 +2,18 @@
 namespace App\Controllers\Users;
 
 use App\Models\Usuario;
+use Fmk\Facades\Controller;
 use Fmk\Facades\Request;
 use Fmk\Facades\Session;
 
-class LoginController
+class LoginController extends Controller
 {
+    public function __construct()
+    {
+        
+    }
     public function login()
     {
-        if (Session::isAuthenticated()) {
-            echo 'já logado';
-            return;
-        }
         return view('users.login')->setTemplate('blank');
     }
 
@@ -21,27 +22,21 @@ class LoginController
         $request = Request::getInstance();
         $email = $request->email;
         $password = $request->password;
-        $user = Usuario::autenticar($email, $password);
-        if ($user) {
-           Session::auth($user);
-           echo 'logou';
-        } else {
-            echo 'falhou';
+        $user = Usuario::login($email, $password);
+        if($user){
+            $this->redirect(route('home'));
         }
+        $this->redirect(route('login'));
     }
 
     public function logout()
     {
         Session::logout();
-        echo 'deslogou';
+        $this->redirect(route('login'));
     }
 
     public function perfil()
     {
-        if ($_SESSION['user'] ?? false) {
-           pre(Session::user());
-           return;
-        }
-        echo 'não logado';
+        
     }
 }

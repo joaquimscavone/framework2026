@@ -1,8 +1,9 @@
 <?php
 namespace App\Controllers;
 use App\Models\Usuario;
+use Fmk\Facades\Controller;
 use Fmk\Facades\Session;
-class ListarUsuariosController{
+class ListarUsuariosController extends Controller {
     public function listar(){
         $usuarios = Usuario::all();
         Session::set('auth', 'você listou!');

@@ -65,6 +65,23 @@ class Request
         return $this->data[$name] ?? null;
     }
 
+    public function hash(){
+        return md5(implode('',$this->all()));
+    }
+
+    public static function back(){
+        $previous = Session::previousRequest();
+        if($previous){
+            $router = Router::getInstance();
+            $route  = route($router->getRouterByUri($previous->getUri(), $previous->getMethod()),$previous->all());
+            if($route){
+                $route->redirect();
+            }
+        }
+        header("Location: /");
+        exit;
+    }
+
 
 
 }

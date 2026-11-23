@@ -10,14 +10,21 @@ class Session
 {
     use Singleton;
     protected static $data_key = 'data'; //outras dados de requisição do usuário;
+    protected static $request_key = 'request'; 
+    protected static $previous_request_key = 'previous_request'; 
 
+    //dados da requisição anterior do usuário;
     protected function __construct()
     {
+        if(defined('SESSION_NAME')){
+            session_name(constant('SESSION_NAME'));
+        }else{
+            session_name(urlencode(constant('APPLICATION_NAME')));
+        }
         session_start();
         if (!isset($_SESSION[self::$data_key])) {
             $_SESSION[self::$data_key] = [];
         }
-      
     }
        public function all()
     {
@@ -57,6 +64,22 @@ class Session
 
     public static function isAuthenticated(){
         return isset($_SESSION[self::$data_key]['auth']);
+    }
+
+    public static function request()
+    {
+        return $_SESSION[self::$request_key] ?? null;
+    }
+    
+    public static function previousRequest()
+    {
+        return $_SESSION[self::$previous_request_key] ?? null;
+    }
+    
+    public static function setRequest($request)
+    {
+        $_SESSION[self::$previous_request_key] = $_SESSION[self::$request_key] ?? null;
+        $_SESSION[self::$request_key] = $request;
     }
     
 

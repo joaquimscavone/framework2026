@@ -36,12 +36,19 @@ class Usuario extends Model implements Auth
         }
     }
 
-    public function login(string $email, string $password)
+    public static function login(string $email, string $password)
     {
         $user = self::autenticar($email, $password);
         if($user){
             Session::auth($user);
+            return $user;
         }
+        return false;
+    }
+
+    public function isAdmin()
+    {
+        return boolval($this->admin);
     }
 
 }
