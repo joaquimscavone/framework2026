@@ -295,6 +295,7 @@
 
   <!-- Local dashboard interactions controller -->
   <script src="assets/js/dashboard.js"></script>
+  <?=script()?>
 </body>
 
 </html>

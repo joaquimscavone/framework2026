@@ -31,6 +31,8 @@ return [
 
     'FMK_HELPERS_PATH' => '$FMK_PATH' . DIRECTORY_SEPARATOR . 'helpers',
 
+    'FMK_CONFIGS_PATH' => '$FMK_PATH' . DIRECTORY_SEPARATOR . 'configs',
+
     //  constants das views
 
     'VIEWS_FOLDER' => 'views',

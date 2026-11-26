@@ -13,6 +13,8 @@ class Session
     protected static $request_key = 'request'; 
     protected static $previous_request_key = 'previous_request'; 
 
+    protected static $flash_message_key = 'flash_message';
+
     //dados da requisição anterior do usuário;
     protected function __construct()
     {
@@ -22,8 +24,10 @@ class Session
             session_name(urlencode(constant('APPLICATION_NAME')));
         }
         session_start();
+        
         if (!isset($_SESSION[self::$data_key])) {
             $_SESSION[self::$data_key] = [];
+            $_SESSION[self::$flash_message_key] = [];
         }
     }
        public function all()
@@ -81,7 +85,18 @@ class Session
         $_SESSION[self::$previous_request_key] = $_SESSION[self::$request_key] ?? null;
         $_SESSION[self::$request_key] = $request;
     }
-    
+
+    public static function flashMessage($message, $type = 'info', $title=null){
+        $msgs = $_SESSION[self::$flash_message_key];
+        $msgs[] = compact('message','type','title');
+        $_SESSION[self::$flash_message_key] = $msgs;
+    }
+    public static function flushMessages(){
+        $msgs = $_SESSION[self::$flash_message_key];
+        $_SESSION[self::$flash_message_key] = [];
+        return $msgs;
+
+    }    
 
 
 

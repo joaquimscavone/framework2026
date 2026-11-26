@@ -5,7 +5,7 @@ namespace Fmk\Facades;
 use Exception;
 use stdClass;
 
-class View
+class View extends Component
 {
     protected $view;
     protected $template = null;
@@ -58,35 +58,6 @@ class View
         }
         throw new Exception("O template $template_path não foi encontrado!");
     }
-
-    protected function getContentViewFile($view_path, $data)
-    {
-        ob_start();//guarda tudo    
-        extract($data);
-        include $view_path;
-        return ob_get_clean(); //pega e apaga tudo;
-    }
-
-    public function __set($name, $value)
-    {
-        $this->data[$name] = $value;
-    }
-
-    public function __get($name)
-    {
-        return $this->data[$name] ?? null;
-    }
-
-    public function __unset($name)
-    {
-        unset($this->data[$name]);
-    }
-
-    public function __toString()
-    {
-        return $this->render();
-    }
-
     public function setTemplate($template_name)
     {
         $this->template = $template_name;
@@ -96,9 +67,5 @@ class View
     public static function setTemplateDefault($template_name){
         self::$template_default = $template_name;
     }
-
-
-
-
 
 }

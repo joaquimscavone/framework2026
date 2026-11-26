@@ -11,14 +11,14 @@
             <form action="<?= route('logar') ?>" method="post">
                 <label class="visually-hidden" for="loginEmail">Email</label>
                 <div class="input-group mb-3">
-                    <input id="loginEmail" type="email" name="email" class="form-control" placeholder="Email" />
+                    <input id="loginEmail" type="email" name="email" class="form-control" placeholder="Email"/>
                     <div class="input-group-text">
                         <span class="bi bi-envelope"></span>
                     </div>
                 </div>
                 <label class="visually-hidden" for="loginPassword">Senha</label>
                 <div class="input-group mb-3">
-                    <input id="loginPassword" type="password" name="password" class="form-control" placeholder="Senha" />
+                    <input id="loginPassword" type="password" name="password" class="form-control" placeholder="Senha"/>
                     <div class="input-group-text">
                         <span class="bi bi-lock-fill"></span>
                     </div>
