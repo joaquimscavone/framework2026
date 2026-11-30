@@ -6,12 +6,15 @@ use Fmk\Facades\Controller;
 use Fmk\Facades\FlashMessage;
 use Fmk\Facades\Request;
 use Fmk\Facades\Session;
+use Fmk\Facades\Validate;
+use Fmk\Rules\MinLength;
+use Fmk\Rules\Required;
 
 class LoginController extends Controller
 {
     public function __construct()
     {
-        
+
     }
     public function login()
     {
@@ -21,27 +24,17 @@ class LoginController extends Controller
     public function logar()
     {
         $request = Request::getInstance();
-        $email = $request->email;
-        $password = $request->password;
-        $error = false;
-        if(empty($email)){
-            FlashMessage::error('E-mail inválido!');
-            $error = true;
+        $email = $request->validate('email', 'E-mail')->required();
+        $password = $request->validate('password', 'Senha')->required()->min(8);
+        if ($request->validation('Existem erros de preenchimento no formulário')) {
+            $user = Usuario::login($email, $password);
+            if ($user) {
+                FlashMessage::info('Bem vindo!');
+                $this->redirect(route('home'));
+            }
+               FlashMessage::error('Crendenciais inválidas!');
+            $this->redirect(route('login'));
         }
-        if(empty($password)){
-            Session::flashMessage('A senha não pode ser em branco','sucesso','Falha de autenticação');
-            $error = true;
-        }
-        if($error){
-            return $request->back();
-        }
-
-        $user = Usuario::login($email, $password);
-        if($user){
-            FlashMessage::info('Bem vindo!');
-            $this->redirect(route('home'));
-        }
-        $this->redirect(route('login'));
     }
 
     public function logout()
@@ -53,6 +46,6 @@ class LoginController extends Controller
 
     public function perfil()
     {
-        
+
     }
 }

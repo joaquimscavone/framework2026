@@ -2,21 +2,24 @@
 
 namespace Fmk\Facades;
 
+use Dom\ParentNode;
 use Fmk\Enums\Methods;
 use Fmk\Traits\Singleton;
+use Fmk\Traits\Validate;
 
 
 class Request
 {
     use Singleton;
+    use Validate;
     protected static $default_request_uri = 'request_uri';
     protected $uri; //url que o usuário chamou nessa requisição;
     protected $method; //método que usuário utilizou GET|POST;
     protected $data; //outras dados de requisição do usuário;
-
+    public $session;
     protected function __construct()
     {
-        Session::getInstance();
+        $session = Session::getInstance();
         $this->uri = $_GET[static::requestUriKey()] ?? '/';
         $this->method =
             ($_SERVER['REQUEST_METHOD'] === Methods::GET->value)
@@ -73,13 +76,22 @@ class Request
         $previous = Session::previousRequest();
         if($previous){
             $router = Router::getInstance();
-            $route  = route($router->getRouterByUri($previous->getUri(), $previous->getMethod()),$previous->all());
+            $route  = $router->getRouterByUri($previous->uri, $previous->method);
             if($route){
+                $route->setParamns($previous->all());
                 $route->redirect();
             }
         }
         header("Location: /");
         exit;
+    }
+
+    public function validation($message = "Existem erros na requisição."){
+        if(!$this->checkValidate()){
+            FlashMessage::error($message,'Erro de validação de dados');
+            $this->back();
+        }
+        return true;
     }
 
 

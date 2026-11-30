@@ -83,6 +83,7 @@ class Route
             $this->execMiddlewares();
        }
        $this->active = true;
+       Session::swapRequest();
        return call_user_func_array($callback, $this->paramns);
     }
 

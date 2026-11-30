@@ -80,10 +80,10 @@ class Session
         return $_SESSION[self::$previous_request_key] ?? null;
     }
     
-    public static function setRequest($request)
+    public static function swapRequest()
     {
         $_SESSION[self::$previous_request_key] = $_SESSION[self::$request_key] ?? null;
-        $_SESSION[self::$request_key] = $request;
+        $_SESSION[self::$request_key] = Request::getInstance();
     }
 
     public static function flashMessage($message, $type = 'info', $title=null){
@@ -96,8 +96,13 @@ class Session
         $_SESSION[self::$flash_message_key] = [];
         return $msgs;
 
-    }    
-
+    }
+    
+    public function flush($name){
+        $flush = $this->$name;
+        unset($this->$name);
+        return $flush;
+    }
 
 
 

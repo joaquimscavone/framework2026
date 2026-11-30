@@ -13,6 +13,9 @@ class Initialize
     protected $default_constants_file =  'configs' . DIRECTORY_SEPARATOR . 'constants.php';
 
     protected $default_drivers_file = 'configs' . DIRECTORY_SEPARATOR . 'drivers.php';
+
+    const CONFIG_FMK_PATH = 'configs';
+
     protected function __construct()
     {
         $constants = require __DIR__ . DIRECTORY_SEPARATOR . $this->default_constants_file;
@@ -70,6 +73,10 @@ class Initialize
 
     protected function loadDrivers(){
         defined('DATABASE_DRIVERS') || define('DATABASE_DRIVERS', require __DIR__ .DIRECTORY_SEPARATOR .$this->default_drivers_file);
+    }
+
+    public static function config($file_name){
+        return require __DIR__ . DIRECTORY_SEPARATOR . self::CONFIG_FMK_PATH . DIRECTORY_SEPARATOR . $file_name.".php";
     }
 
 
