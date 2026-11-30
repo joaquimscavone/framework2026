@@ -39,14 +39,15 @@ class Scripts extends Component{
         ob_start();
         foreach(self::$scripts as $script){
             if($script['use']){
-                echo $this->renderScript($script['script']);
+                echo $this->renderScript($script['script'], $script['crossorigin'] ?? null);
             }
         }
         return ob_get_clean();
     }
 
-    protected function renderScript($src){
-        return "<script src='$src'></script>\n";
+    protected function renderScript($src, $crossorigin = null){
+        $crossorigin = ($crossorigin)?" crossorigin='$crossorigin'":'';
+        return "<script src='$src'$crossorigin></script>\n";
     }
 
     

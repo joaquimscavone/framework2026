@@ -6,16 +6,11 @@ use Fmk\Facades\Session;
 class ListarUsuariosController extends Controller {
     public function listar(){
         $usuarios = Usuario::all();
-        Session::set('auth', 'você listou!');
-        require_once __DIR__ ."/../views/listar_usuarios.view.php";
+        return view('listar_usuarios', ['usuarios' => $usuarios]);
     }
 
     public function detalhes($id){
         $usuario = Usuario::buscarPorId($id);
-        require_once __DIR__."/../views/detalhes.view.php";
-    }
-
-    public function caju(){
-       require_once __DIR__."/../views/formulario.view.php";
+        return view('detalhes', ['usuario' => $usuario]);
     }
 }

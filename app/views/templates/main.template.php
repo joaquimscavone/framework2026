@@ -1,301 +1,1067 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<!--begin::Head-->
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spark Admin - Premium Bootstrap 5 Admin Dashboard Template</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>AdminLTE v4 | Dashboard</title>
 
-  <!-- SEO Optimization -->
-  <meta name="description" content="Spark Admin - Premium Bootstrap 5 Admin Dashboard Template">
-  <meta name="author" content="Spark Admin Team">
+  <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
+  <script>
+    (() => {
+      'use strict';
+      const root = document.documentElement;
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/images/favicon.ico">
+      // Applications with their own theming opt out of AdminLTE's color mode
+      // entirely, here as well as in the bundle.
+      if (root.getAttribute('data-lte-color-mode') === 'off') {
+        return;
+      }
 
-  <!-- Local Third-Party Libraries (100% Offline Compatible) -->
-  <link rel="stylesheet" href="assets/libs/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
-  <link rel="stylesheet" href="assets/libs/apexcharts/apexcharts.css">
-  <link rel="stylesheet" href="assets/libs/flatpickr/flatpickr.min.css">
+      const STORAGE_KEY = 'lte-theme';
+      let stored = null;
+      try {
+        stored = localStorage.getItem(STORAGE_KEY);
+      } catch {
+        // localStorage may be unavailable (private mode, sandboxed iframe).
+      }
+      // Mirror the precedence in color-mode.ts: the visitor's stored choice
+      // wins, then a theme this page declared itself, then the OS preference.
+      const authored = root.getAttribute('data-bs-theme');
+      let resolved = 'light';
+      if (stored === 'dark' || stored === 'light') {
+        resolved = stored;
+      } else if (authored === 'dark' || authored === 'light') {
+        resolved = authored;
+      } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+        resolved = 'dark';
+      }
+      root.setAttribute('data-bs-theme', resolved);
+      root.style.colorScheme = resolved;
+      // Flag values computed here, so the bundle does not mistake them for a
+      // theme the page declared and stop following the OS preference.
+      if (resolved !== authored) {
+        root.setAttribute('data-lte-theme-resolved', '');
+      }
+    })();
+  </script>
+  <!--end::Theme Init-->
 
-  <!-- Main Design System & Custom Stylesheet -->
-  <link rel="stylesheet" href="assets/css/main.css">
+  <!--begin::Accessibility Meta Tags-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+  <!--end::Accessibility Meta Tags-->
+
+  <!--begin::Primary Meta Tags-->
+  <meta name="title" content="AdminLTE v4 | Dashboard" />
+  <meta name="author" content="ColorlibHQ" />
+  <meta name="description"
+    content="AdminLTE is a free Bootstrap 5 admin dashboard template with almost 50 example pages, built with vanilla JS and designed with accessibility in mind." />
+  <meta name="keywords"
+    content="bootstrap 5, bootstrap, bootstrap 5 admin dashboard, bootstrap 5 dashboard, bootstrap 5 charts, bootstrap 5 calendar, bootstrap 5 datepicker, bootstrap 5 tables, bootstrap 5 datatable, vanilla js datatable, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel" />
+  <!--end::Primary Meta Tags-->
+
+  <!--begin::Accessibility Features-->
+  <!-- Skip links will be dynamically added by accessibility.js -->
+  <meta name="supported-color-schemes" content="light dark" />
+  <link rel="preload" href="./css/adminlte.css" as="style" />
+  <!--end::Accessibility Features-->
+
+  <!--begin::Fonts-->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.3.0/index.css"
+    integrity="sha256-5UwXtC6TaPHCAbVQ59waEAqOssHyhn/twyuLRRWszzo=" crossorigin="anonymous" media="print"
+    onload="this.media = 'all'" />
+  <!--end::Fonts-->
+
+  <!--begin::Third Party Plugin(OverlayScrollbars)-->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.16.0/styles/overlayscrollbars.min.css"
+    crossorigin="anonymous" />
+  <!--end::Third Party Plugin(OverlayScrollbars)-->
+
+  <!--begin::Third Party Plugin(Bootstrap Icons)-->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    crossorigin="anonymous" />
+  <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+  <!--begin::Required Plugin(AdminLTE)-->
+  <link rel="stylesheet" href="<?= asset('css/adminlte.css') ?>" />
+  <!--end::Required Plugin(AdminLTE)-->
+
+  <!-- jsvectormap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.7.0/dist/jsvectormap.min.css"
+    integrity="sha256-Zshqz6X+Rs2Rf5sPtiSba+rwLBL1ZTyLBppbYOstR9M=" crossorigin="anonymous" />
 </head>
+<!--end::Head-->
+<!--begin::Body-->
 
-<body>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <!--begin::App Wrapper-->
+  <div class="app-wrapper">
+    <!--begin::Header-->
+    <nav class="app-header navbar navbar-expand bg-body">
+      <!--begin::Container-->
+      <div class="container-fluid">
+        <!--begin::Start Navbar Links-->
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar">
+              <i class="bi bi-list"></i>
+            </a>
+          </li>
 
-  <!-- ==========================================
-         START: Sidebar Component
-         Highly polished, dark-green sticky navigation
-         ========================================== -->
-  <div class="sidebar-wrapper" id="sidebar">
-    <!-- Brand Logo / Identity -->
-    <a href="index.html" class="sidebar-brand">
-      <i class="bi bi-asterisk"></i>
-      <span>Spark Admin</span>
-    </a>
-
-    <!-- Navigation Menu -->
-    <div class="flex-grow-1 overflow-y-auto">
-      <!-- Group: Menu -->
-      <div class="sidebar-menu-section">
-        <div class="sidebar-menu-title">Menu</div>
-        <ul class="sidebar-menu-list">
-          <li class="sidebar-menu-item">
-            <a href="index.html" class="sidebar-menu-link active" id="menu-overview" title="Overview">
-              <i class="bi bi-grid-fill"></i>
-              <span>Dashboard</span>
+          <li class="nav-item d-none d-md-block">
+            <a href="./index.html" class="nav-link">
+              <i class="bi bi-grid-1x2 me-1" aria-hidden="true"></i>
+              Live preview
+            </a>
+          </li>
+          <li class="nav-item d-none d-md-block">
+            <a href="./docs/introduction.html" class="nav-link">
+              <i class="bi bi-book me-1" aria-hidden="true"></i>
+              Documentation
             </a>
           </li>
         </ul>
-      </div>
+        <!--end::Start Navbar Links-->
 
-      <!-- Group: Components -->
-      <div class="sidebar-menu-section">
-        <div class="sidebar-menu-title">Components</div>
-        <ul class="sidebar-menu-list">
-          <li class="sidebar-menu-item">
-            <a href="tables-basic.html" class="sidebar-menu-link" id="menu-basictables" title="Basic Tables">
-              <i class="bi bi-table"></i>
-              <span>Basic Tables</span>
-            </a>
-          </li>
-          <li class="sidebar-menu-item">
-            <a href="ui-forms.html" class="sidebar-menu-link" id="menu-uiforms" title="Forms and Input">
-              <i class="bi bi-input-cursor-text"></i>
-              <span>Forms & Input</span>
-            </a>
-          </li>
-          <li class="sidebar-menu-item">
-            <a href="ui-buttons.html" class="sidebar-menu-link" id="menu-uibuttons" title="Buttons">
-              <i class="bi bi-menu-button-wide-fill"></i>
-              <span>Buttons & Alerts</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Group: Pages -->
-      <div class="sidebar-menu-section">
-        <div class="sidebar-menu-title">Pages</div>
-        <ul class="sidebar-menu-list">
-          <li class="sidebar-menu-item">
-            <a href="page-blank.html" class="sidebar-menu-link" id="menu-blankpage" title="Blank Page">
-              <i class="bi bi-file-earmark"></i>
-              <span>Blank Page</span>
-            </a>
-          </li>
-          <li class="sidebar-menu-item">
-            <a href="page-login.html" class="sidebar-menu-link" id="menu-loginpage" title="Login Page">
-              <i class="bi bi-box-arrow-in-right"></i>
-              <span>Login Screen</span>
-            </a>
-          </li>
-          <li class="sidebar-menu-item">
-            <a href="page-404.html" class="sidebar-menu-link" id="menu-404" title="404 Page">
-              <i class="bi bi-slash-circle"></i>
-              <span>Error 404</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Sidebar Profile Card (Dynamic Footer) -->
-    <div class="sidebar-profile">
-      <img src="assets/images/avatar.png" alt="Administrator" class="sidebar-profile-img"
-        onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
-      <div class="sidebar-profile-info">
-        <div class="sidebar-profile-name">Administrator</div>
-        <div class="sidebar-profile-email">admin@email.com</div>
-      </div>
-    </div>
-  </div>
-  <!-- ==========================================
-         END: Sidebar Component
-         ========================================== -->
-
-
-  <!-- ==========================================
-         START: Main Content Area
-         ========================================== -->
-  <div class="main-wrapper">
-
-    <!-- START: Top Navbar Component -->
-    <header class="navbar-custom">
-      <div class="navbar-left">
-        <!-- Desktop sidebar toggle (visible on large screens only) -->
-        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
-          id="desktop-sidebar-toggle" aria-label="Minimize Sidebar">
-          <i class="bi bi-chevron-bar-left"></i>
-        </button>
-        <!-- Mobile sidebar toggle -->
-        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Toggle Navigation">
-          <i class="bi bi-list"></i>
-        </button>
-
-        <!-- Quick Actions Dropdown -->
-        <div class="dropdown ms-2">
-          <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-            id="quick-actions-dropdown">
-            <i class="bi bi-plus-lg"></i>
-            <span>Create</span>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">
-            <li class="dropdown-header">Quick Action Shortcuts</li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-plus"></i> New Invoice</a></li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-person-plus"></i> New User</a></li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-box-seam"></i> New Product</a></li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> System Settings</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Mid navbar: search pill -->
-      <div class="navbar-search-wrapper">
-        <input type="text" class="navbar-search-input" placeholder="Search anything in Spark..." id="main-search">
-        <button class="navbar-search-btn" aria-label="Search">
-          <i class="bi bi-search"></i>
-        </button>
-      </div>
-
-      <!-- Right actions -->
-      <div class="navbar-actions">
-        <!-- Fullscreen Toggle -->
-        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen">
-          <i class="bi bi-arrows-fullscreen"></i>
-        </button>
-        <div class="dropdown">
-          <button class="navbar-action-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
-            aria-expanded="false" id="btn-notifications" data-bs-auto-close="outside">
-            <i class="bi bi-bell"></i>
-            <span class="navbar-action-badge"></span>
-          </button>
-          <div class="dropdown-menu dropdown-menu-end dropdown-menu-notification p-0"
-            aria-labelledby="btn-notifications">
-            <div class="notification-header">
-              <h6 class="notification-title">Notifications</h6>
-              <button class="btn-clear-all" type="button">Mark all read</button>
-            </div>
-            <div class="notification-list">
-              <!-- Sale Notification -->
-              <a href="#" class="notification-item">
-                <div class="notification-icon bg-success text-white">
-                  <i class="bi bi-wallet2"></i>
-                </div>
-                <div class="notification-content">
-                  <p class="notification-text">New sale received: <strong>$150.00</strong></p>
-                  <span class="notification-time">2 mins ago</span>
-                </div>
-                <span class="notification-unread-dot"></span>
-              </a>
-              <!-- User Registration Notification -->
-              <a href="#" class="notification-item">
-                <div class="notification-icon bg-primary text-white">
-                  <i class="bi bi-person-plus-fill"></i>
-                </div>
-                <div class="notification-content">
-                  <p class="notification-text">New user registered: <strong>John Doe</strong></p>
-                  <span class="notification-time">1 hour ago</span>
-                </div>
-                <span class="notification-unread-dot"></span>
-              </a>
-              <!-- Low Stock Notification -->
-              <a href="#" class="notification-item">
-                <div class="notification-icon bg-warning text-dark">
-                  <i class="bi bi-box-seam-fill"></i>
-                </div>
-                <div class="notification-content">
-                  <p class="notification-text">Stock running low: <strong>Hoodie</strong></p>
-                  <span class="notification-time">3 hours ago</span>
-                </div>
-              </a>
-            </div>
-            <a href="#" class="notification-footer">View All Notifications</a>
+        <!--begin::Navbar Search-->
+        <form class="navbar-search d-none d-xl-block ms-3" role="search" action="./pages/search-results.html">
+          <label for="navbar-search-input" class="visually-hidden">Search</label>
+          <div class="navbar-search-field">
+            <input type="search" id="navbar-search-input" name="q" class="form-control" placeholder="Search…"
+              autocomplete="off" />
+            <button class="navbar-search-submit" type="submit" aria-label="Submit search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
           </div>
-        </div>
+        </form>
+        <!--end::Navbar Search-->
 
-        <!-- Profile Dropdown -->
-        <div class="dropdown ms-2">
-          <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
-            aria-expanded="false" id="profile-dropdown">
-            <img src="assets/images/avatar.png" alt="Profile Image" class="navbar-profile-img">
-            <span class="navbar-profile-name d-none d-md-inline">Administrator</span>
-            <i class="bi bi-chevron-down navbar-profile-caret"></i>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
-            <li class="dropdown-header">Welcome !</li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> My Account</a></li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Settings</a></li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-lock"></i> Lock Screen</a></li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-            <li><a class="dropdown-item text-danger" href="page-login.html"><i class="bi bi-box-arrow-right"></i>
-                Logout</a></li>
-          </ul>
-        </div>
-      </div>
-    </header>
-    <!-- END: Top Navbar Component -->
+        <!--begin::End Navbar Links-->
+        <ul class="navbar-nav ms-auto">
+          <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
+          <li class="nav-item d-xl-none">
+            <a class="nav-link" href="./pages/search-results.html" aria-label="Search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </a>
+          </li>
+          <!--end::Search-->
+          <!--begin::Messages Dropdown Menu-->
+          <li class="nav-item dropdown">
+            <a class="nav-link" data-bs-toggle="dropdown" href="#" aria-label="Messages: 3 unread">
+              <i class="bi bi-chat-text"></i>
+              <span class="navbar-badge badge text-bg-danger">3</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+              <a href="#" class="dropdown-item">
+                <!--begin::Message-->
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <img src="./assets/img/user1-128x128.jpg" alt="" class="img-size-50 rounded-circle me-3" />
+                  </div>
+                  <div class="flex-grow-1">
+                    <p class="dropdown-item-title">
+                      Brad Diesel
+                      <span class="float-end fs-7 text-danger"><i class="bi bi-star-fill"></i></span>
+                    </p>
+                    <p class="fs-7">Call me whenever you can...</p>
+                    <p class="fs-7 text-secondary">
+                      <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
+                    </p>
+                  </div>
+                </div>
+                <!--end::Message-->
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item">
+                <!--begin::Message-->
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <img src="./assets/img/user8-128x128.jpg" alt="" class="img-size-50 rounded-circle me-3" />
+                  </div>
+                  <div class="flex-grow-1">
+                    <p class="dropdown-item-title">
+                      John Pierce
+                      <span class="float-end fs-7 text-secondary">
+                        <i class="bi bi-star-fill"></i>
+                      </span>
+                    </p>
+                    <p class="fs-7">I got your message bro</p>
+                    <p class="fs-7 text-secondary">
+                      <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
+                    </p>
+                  </div>
+                </div>
+                <!--end::Message-->
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item">
+                <!--begin::Message-->
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <img src="./assets/img/user3-128x128.jpg" alt="" class="img-size-50 rounded-circle me-3" />
+                  </div>
+                  <div class="flex-grow-1">
+                    <p class="dropdown-item-title">
+                      Nora Silvester
+                      <span class="float-end fs-7 text-warning">
+                        <i class="bi bi-star-fill"></i>
+                      </span>
+                    </p>
+                    <p class="fs-7">The subject goes here</p>
+                    <p class="fs-7 text-secondary">
+                      <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
+                    </p>
+                  </div>
+                </div>
+                <!--end::Message-->
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
+            </div>
+          </li>
+          <!--end::Messages Dropdown Menu-->
 
-    <!-- START: Dashboard Header Banner -->
-    <div class="page-header">
-      <div>
-        <h1 class="page-title">Dashboard</h1>
-        <p class="page-subtitle">An easy way to manage sales with care and precision.</p>
-      </div>
-      <button class="btn-date-picker" type="button" id="date-picker-trigger">
-        <i class="bi bi-calendar4-event"></i>
-        <span id="selected-date-range">January 12, 2026 - January 23, 2026</span>
-        <i class="bi bi-chevron-down ms-1"></i>
-      </button>
-    </div>
-    <!-- END: Dashboard Header Banner -->
+          <!--begin::Notifications Dropdown Menu-->
+          <li class="nav-item dropdown">
+            <a class="nav-link" data-bs-toggle="dropdown" href="#" aria-label="Notifications: 15 unread">
+              <i class="bi bi-bell-fill"></i>
+              <span class="navbar-badge badge text-bg-warning">15</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+              <span class="dropdown-item dropdown-header">15 Notifications</span>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item">
+                <i class="bi bi-envelope me-2"></i> 4 new messages
+                <span class="float-end text-secondary fs-7">3 mins</span>
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item">
+                <i class="bi bi-people-fill me-2"></i> 8 friend requests
+                <span class="float-end text-secondary fs-7">12 hours</span>
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item">
+                <i class="bi bi-file-earmark-fill me-2"></i> 3 new reports
+                <span class="float-end text-secondary fs-7">2 days</span>
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item dropdown-footer"> See All Notifications </a>
+            </div>
+          </li>
+          <!--end::Notifications Dropdown Menu-->
 
-    <!-- START: Main Layout Grid (2 Columns: Dashboard + Performance Pane) -->
-      <?= $view ?>
-    <!-- END: Main Layout Grid -->
+          <!--begin::Language Menu-->
+          <!-- Markup only: swapping the locale is the application's job. The docs
+           Recipes page shows how to wire this to a real locale switch. -->
+          <li class="nav-item dropdown">
+            <a class="nav-link" href="#" id="language-menu" data-bs-toggle="dropdown" aria-expanded="false"
+              aria-label="Change language, current language English">
+              <i class="bi bi-translate" aria-hidden="true"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-menu">
+              <li>
+                <a class="dropdown-item active" href="#" hreflang="en" aria-current="true">
+                  English
+                  <i class="bi bi-check-lg ms-2" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li><a class="dropdown-item" href="#" hreflang="es">Español</a></li>
+              <li><a class="dropdown-item" href="#" hreflang="fr">Français</a></li>
+              <li><a class="dropdown-item" href="#" hreflang="de">Deutsch</a></li>
+              <li><a class="dropdown-item" href="#" hreflang="ar">العربية</a></li>
+            </ul>
+          </li>
+          <!--end::Language Menu-->
 
-    <!-- START: Footer Component -->
-    <footer class="footer-custom">
-      <div class="footer-left">
-        <span class="footer-logo">
-          <i class="bi bi-asterisk"></i> Spark Admin
-        </span>
-        <span class="footer-separator">|</span>
-        <span class="footer-copy">&copy; 2026 Made with <i class="bi bi-heart-fill text-danger footer-heart"></i> by<a
-            href="https://sparkadminpro.gumroad.com/" target="_blank">Spark Admin</a>• Distributed by <a
-            href="https://www.themewagon.com/" target="_blank">ThemeWagon</a> </span>
-      </div>
-      <div class="footer-right">
-        <ul class="footer-links">
-          <li><a href="#" class="footer-link">Overview</a></li>
-          <li><a href="#" class="footer-link">Statistics</a></li>
-          <li><a href="#" class="footer-link">Help & Documentation</a></li>
-          <li><a href="#" class="footer-link">Status <span class="status-dot"></span></a></li>
+          <!--begin::Fullscreen Toggle-->
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-lte-toggle="fullscreen" aria-label="Toggle fullscreen">
+              <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
+              <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none"></i>
+            </a>
+          </li>
+          <!--end::Fullscreen Toggle-->
+
+          <!--begin::Color Mode Toggle (#6010)-->
+          <li class="nav-item dropdown">
+            <a class="nav-link" href="#" id="bd-theme" aria-label="Toggle color scheme" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <i class="bi bi-sun-fill" data-lte-theme-icon="light"></i>
+              <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark"></i>
+              <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme"
+              style="--bs-dropdown-min-width: 8rem">
+              <li>
+                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light"
+                  aria-pressed="false">
+                  <i class="bi bi-sun-fill me-2"></i>
+                  Light
+                  <i class="bi bi-check-lg ms-auto d-none"></i>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark"
+                  aria-pressed="false">
+                  <i class="bi bi-moon-fill me-2"></i>
+                  Dark
+                  <i class="bi bi-check-lg ms-auto d-none"></i>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto"
+                  aria-pressed="true">
+                  <i class="bi bi-circle-half me-2"></i>
+                  Auto
+                  <i class="bi bi-check-lg ms-auto d-none"></i>
+                </button>
+              </li>
+            </ul>
+          </li>
+          <!--end::Color Mode Toggle-->
+
+          <!--begin::User Menu Dropdown-->
+          <li class="nav-item dropdown user-menu">
+            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+              <img src="./assets/img/user2-160x160.jpg" class="user-image rounded-circle shadow"
+                alt="Alexander Pierce" />
+              <span class="d-none d-xl-inline">Alexander Pierce</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+              <!--begin::User Image-->
+              <li class="user-header text-bg-primary">
+                <img src="./assets/img/user2-160x160.jpg" class="rounded-circle shadow" alt="Alexander Pierce" />
+                <p>
+                  Alexander Pierce - Web Developer
+                  <small>Member since Nov. 2023</small>
+                </p>
+              </li>
+              <!--end::User Image-->
+              <!--begin::Menu Body-->
+              <li class="user-body">
+                <!--begin::Row-->
+                <div class="row">
+                  <div class="col-4 text-center">
+                    <a href="#">Followers</a>
+                  </div>
+                  <div class="col-4 text-center">
+                    <a href="#">Sales</a>
+                  </div>
+                  <div class="col-4 text-center">
+                    <a href="#">Friends</a>
+                  </div>
+                </div>
+                <!--end::Row-->
+              </li>
+              <!--end::Menu Body-->
+              <!--begin::Menu Footer-->
+              <li class="user-footer">
+                <a href="#" class="btn btn-outline-secondary">Profile</a>
+                <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+              </li>
+              <!--end::Menu Footer-->
+            </ul>
+          </li>
+          <!--end::User Menu Dropdown-->
         </ul>
+        <!--end::End Navbar Links-->
       </div>
+      <!--end::Container-->
+    </nav>
+    <!--end::Header-->
+    <!--begin::Sidebar-->
+    <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+      <!--begin::Sidebar Brand-->
+      <div class="sidebar-brand">
+        <!--begin::Brand Link-->
+        <a href="./index.html" class="brand-link">
+          <!--begin::Brand Image-->
+          <img src="./assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image opacity-75 shadow" />
+          <!--end::Brand Image-->
+          <!--begin::Brand Text-->
+          <span class="brand-text fw-light">AdminLTE 4</span>
+          <!--end::Brand Text-->
+        </a>
+        <!--end::Brand Link-->
+      </div>
+      <!--end::Sidebar Brand-->
+      <!--begin::Sidebar Search-->
+      <div class="sidebar-search" role="search">
+        <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
+        <input type="search" id="sidebar-search-input" class="form-control form-control-sm" placeholder="Filter menu…"
+          autocomplete="off" data-lte-toggle="sidebar-search" data-lte-target="#navigation" />
+        <p class="fs-7 text-secondary mt-2 mb-0" data-lte-search-empty role="status" hidden>
+          No matching pages.
+        </p>
+      </div>
+      <!--end::Sidebar Search-->
+      <!--begin::Sidebar Wrapper-->
+      <div class="sidebar-wrapper">
+        <nav class="mt-2" aria-label="Main navigation">
+          <!--begin::Sidebar Menu-->
+          <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
+            <li class="nav-item menu-open">
+              <a href="#" class="nav-link active">
+                <i class="nav-icon bi bi-speedometer"></i>
+                <p>
+                  Dashboard
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="./index.html" class="nav-link active">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Dashboard v1</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./index2.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Dashboard v2</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./index3.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Dashboard v3</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="./starter.html" class="nav-link">
+                <i class="nav-icon bi bi-file-earmark"></i>
+                <p>Starter Page</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="./generate/theme.html" class="nav-link">
+                <i class="nav-icon bi bi-palette"></i>
+                <p>Theme Generate</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-box-seam-fill"></i>
+                <p>
+                  Widgets
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="./widgets/small-box.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Small Box</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./widgets/info-box.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>info Box</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./widgets/cards.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Cards</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./widgets/social.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Social &amp; Post</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-clipboard-fill"></i>
+                <p>
+                  Layout Options
+                  <span class="nav-badge badge text-bg-secondary me-3">12</span>
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="./layout/unfixed-sidebar.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Default Sidebar</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/fixed-sidebar.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Fixed Sidebar</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/fixed-header.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Fixed Header</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/fixed-footer.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Fixed Footer</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/fixed-complete.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Fixed Complete</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/layout-custom-area.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Layout <small>+ Custom Area </small></p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/sidebar-mini.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Sidebar Mini</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/collapsed-sidebar.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Sidebar Mini <small>+ Collapsed</small></p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/collapsed-sidebar-without-hover.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Sidebar Mini <small>+ Collapsed + No Hover</small></p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/logo-switch.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Sidebar Mini <small>+ Logo Switch</small></p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/top-nav.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Top Nav <small>+ No Sidebar</small></p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./layout/layout-rtl.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Layout RTL</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-tree-fill"></i>
+                <p>
+                  UI Elements
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="./UI/general.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>General</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./UI/icons.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Icons</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./UI/timeline.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Timeline</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./UI/ribbons.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Ribbons</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./UI/colors.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Colors</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-envelope"></i>
+                <p>
+                  Mailbox
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="./mailbox/inbox.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Inbox</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./mailbox/read.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Read Message</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./mailbox/compose.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Compose</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-pencil-square"></i>
+                <p>
+                  Forms
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="./forms/elements.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Elements</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./forms/layout.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Layout</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./forms/validation.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Validation</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./forms/wizard.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Wizard</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./forms/advanced.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Advanced Elements</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./forms/editors.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Editors</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-table"></i>
+                <p>
+                  Tables
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="./tables/simple.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Simple Tables</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./tables/data.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Data Tables</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-graph-up"></i>
+                <p>
+                  Charts
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="./charts/chartjs.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Chart.js</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-header">PAGES</li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-file-earmark-text"></i>
+                <p>
+                  Pages
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="./pages/profile.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Profile</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/settings.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Settings</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/invoice.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Invoice</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/calendar.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Calendar</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/kanban.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Kanban</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/chat.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Chat</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/file-manager.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>File Manager</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/projects.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Projects</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/gallery.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Gallery</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/search-results.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Search Results</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/pricing.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Pricing</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/faq.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>FAQ</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="#" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>
+                      Error
+                      <i class="nav-arrow bi bi-chevron-right"></i>
+                    </p>
+                  </a>
+                  <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                      <a href="./pages/404.html" class="nav-link">
+                        <i class="nav-icon bi bi-circle"></i>
+                        <p>404</p>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="./pages/500.html" class="nav-link">
+                        <i class="nav-icon bi bi-circle"></i>
+                        <p>500</p>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="./pages/maintenance.html" class="nav-link">
+                        <i class="nav-icon bi bi-circle"></i>
+                        <p>Maintenance</p>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="./users.html" class="nav-link">
+                <i class="nav-icon bi bi-people"></i>
+                <p>Users</p>
+              </a>
+            </li>
+
+            <li class="nav-header">EXAMPLES</li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-box-arrow-in-right"></i>
+                <p>
+                  Auth
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="#" class="nav-link">
+                    <i class="nav-icon bi bi-box-arrow-in-right"></i>
+                    <p>
+                      Version 1
+                      <i class="nav-arrow bi bi-chevron-right"></i>
+                    </p>
+                  </a>
+                  <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                      <a href="./examples/login.html" class="nav-link">
+                        <i class="nav-icon bi bi-circle"></i>
+                        <p>Login</p>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="./examples/register.html" class="nav-link">
+                        <i class="nav-icon bi bi-circle"></i>
+                        <p>Register</p>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="./examples/forgot-password.html" class="nav-link">
+                        <i class="nav-icon bi bi-circle"></i>
+                        <p>Forgot Password</p>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a href="#" class="nav-link">
+                    <i class="nav-icon bi bi-box-arrow-in-right"></i>
+                    <p>
+                      Version 2
+                      <i class="nav-arrow bi bi-chevron-right"></i>
+                    </p>
+                  </a>
+                  <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                      <a href="./examples/login-v2.html" class="nav-link">
+                        <i class="nav-icon bi bi-circle"></i>
+                        <p>Login</p>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="./examples/register-v2.html" class="nav-link">
+                        <i class="nav-icon bi bi-circle"></i>
+                        <p>Register</p>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a href="./examples/lockscreen.html" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Lockscreen</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-header">MULTI LEVEL EXAMPLE</li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-circle-fill"></i>
+                <p>Level 1</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-circle-fill"></i>
+                <p>
+                  Level 1
+                  <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="#" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Level 2</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="#" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>
+                      Level 2
+                      <i class="nav-arrow bi bi-chevron-right"></i>
+                    </p>
+                  </a>
+                  <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                      <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-record-circle-fill"></i>
+                        <p>Level 3</p>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-record-circle-fill"></i>
+                        <p>Level 3</p>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-record-circle-fill"></i>
+                        <p>Level 3</p>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a href="#" class="nav-link">
+                    <i class="nav-icon bi bi-circle"></i>
+                    <p>Level 2</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-circle-fill"></i>
+                <p>Level 1</p>
+              </a>
+            </li>
+
+            <li class="nav-header">LABELS</li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-circle text-danger"></i>
+                <p class="text">Important</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-circle text-warning"></i>
+                <p>Warning</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-circle text-info"></i>
+                <p>Informational</p>
+              </a>
+            </li>
+          </ul>
+          <!--end::Sidebar Menu-->
+
+          <!-- Docs CTA (bottom of sidebar) -->
+          <div class="p-3 mt-3 border-top border-secondary border-opacity-25">
+            <a href="./docs/introduction.html"
+              class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+              <i class="bi bi-book" aria-hidden="true"></i>
+              View documentation
+            </a>
+          </div>
+        </nav>
+      </div>
+      <!--end::Sidebar Wrapper-->
+    </aside>
+    <!--end::Sidebar-->
+    <!--begin::App Main-->
+    <main class="app-main">
+      <!--begin::App Content Header-->
+      <div class="app-content-header">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Row-->
+          <div class="row">
+            <div class="col-sm-6">
+              <h1 class="mb-0 fs-3">Dashboard</h1>
+            </div>
+            <div class="col-sm-6">
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a href="#">Home</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+          <!--end::Row-->
+        </div>
+        <!--end::Container-->
+      </div>
+      <!--end::App Content Header-->
+      <!--begin::App Content-->
+      <?= $view ?>
+      <!--end::App Content-->
+    </main>
+    <!--end::App Main-->
+    <!--begin::Footer-->
+    <footer class="app-footer">
+      <!--begin::To the end-->
+      <div class="float-end d-none d-sm-inline">Anything you want</div>
+      <!--end::To the end-->
+      <!--begin::Copyright-->
+      <strong>
+        Copyright &copy; 2014-2026&nbsp;
+        <a href="https://adminlte.io" class="text-decoration-none">AdminLTE.io</a>.
+      </strong>
+      All rights reserved.
+      <!--end::Copyright-->
     </footer>
-    <!-- END: Footer Component -->
-
+    <!--end::Footer-->
   </div>
-  <!-- ==========================================
-         END: Main Content Area
-         ========================================== -->
 
-  <!-- Local Third-Party Libraries Script dependencies -->
-  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/libs/apexcharts/apexcharts.min.js"></script>
-  <script src="assets/libs/flatpickr/flatpickr.min.js"></script>
 
-  <!-- Local dashboard interactions controller -->
-  <script src="assets/js/dashboard.js"></script>
-  <?=script()?>
+  <?=component('toast')?>
+  <?= script() ?>
 </body>
-
 </html>

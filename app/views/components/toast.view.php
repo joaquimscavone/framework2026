@@ -9,5 +9,4 @@
             <div class="toast-body"><?= $msg['message'] ?></div>
         </div>
     <?php endforeach ?>
-    
 </div>

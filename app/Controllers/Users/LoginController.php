@@ -32,7 +32,7 @@ class LoginController extends Controller
                 FlashMessage::info('Bem vindo!');
                 $this->redirect(route('home'));
             }
-               FlashMessage::error('Crendenciais inválidas!');
+            FlashMessage::error('Crendenciais inválidas!');
             $this->redirect(route('login'));
         }
     }
