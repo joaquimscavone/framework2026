@@ -92,7 +92,7 @@
 <!--end::Head-->
 <!--begin::Body-->
 
-<body class="login-page bg-body-secondary">
+<body class="">
   <?= $view ?>
   <?= component('toast') ?>
   <?=script()?>

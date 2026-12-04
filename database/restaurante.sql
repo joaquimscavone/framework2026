@@ -1,4 +1,4 @@
--- Active: 1793880181870@@127.0.0.1@3306@restaurante
+-- Active: 1793880157702@@127.0.0.1@3306@restaurante
 -- phpMyAdmin SQL Dump
 -- version 5.2.0
 -- https://www.phpmyadmin.net/
@@ -1816,6 +1816,8 @@ CREATE TABLE `produtos` (
   `valor_un` float NOT NULL COMMENT 'Armazena o valor de uma unidade do produto no momento atual.',
   `unidade_medida` enum('Unidade','Kilo','Grama') NOT NULL COMMENT 'unidade;\nkilo;\ngrama;\n',
   `disponivel` tinyint(1) NOT NULL DEFAULT 1,
+  `categoria` ENUM('Bebidas','Acompanhamentos','Lanches') NOT NULL,
+  `imagem` VARCHAR(500) NOT NULL,
   `criacao_data` datetime NOT NULL DEFAULT current_timestamp(),
   `alteracao_data` datetime DEFAULT NULL,
   `exclusao_data` datetime DEFAULT NULL
@@ -1825,61 +1827,61 @@ CREATE TABLE `produtos` (
 -- Extraindo dados da tabela `produtos`
 --
 
-INSERT INTO `produtos` (`id`, `nome`, `descricao`, `valor_un`, `unidade_medida`, `disponivel`, `criacao_data`, `alteracao_data`, `exclusao_data`) VALUES
-(1, 'Sanduíche de Frango', 'Pão de hambúrguer com filé de frango grelhado, alface, tomate, queijo e maionese.', 9.99, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(2, 'Hamburguer Clássico', 'Pão de hambúrguer com carne bovina, queijo cheddar, alface, tomate, cebola, picles e maionese.', 10.99, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(3, 'Sanduíche Vegetariano', 'Pão integral com hambúrguer vegetariano, alface, tomate, cebola roxa, abacate e molho de iogurte.', 8.99, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(4, 'Cachorro-Quente Especial', 'Pão de cachorro-quente com salsicha, chilli, cebola caramelizada, queijo derretido e molho barbecue.', 7.99, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(5, 'Frango Grelhado Wrap', 'Tortilla com peito de frango grelhado, alface, cenoura ralada, molho de iogurte e mostarda.', 8.49, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(6, 'Sanduíche de Peixe', 'Pão de hambúrguer com filé de peixe empanado, alface, tomate e molho tártaro.', 11.99, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(7, 'Wrap de Frango Caesar', 'Tortilla com peito de frango grelhado, alface romana, queijo parmesão, croutons e molho Caesar.', 9.49, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(8, 'Hamburguer Duplo com Bacon', 'Pão de hambúrguer com dois hambúrgueres de carne bovina, queijo, bacon, alface, tomate e molho especial.', 12.99, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(9, 'Sanduíche de Peru e Abacate', 'Pão integral com peito de peru, abacate, alface, tomate, cebola roxa e maionese de mostarda e mel.', 10.99, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(10, 'Panini de Presunto e Queijo', 'Pão ciabatta com presunto, queijo suíço, rúcula e mostarda Dijon.', 8.49, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(11, 'Sanduíche de Carne de Porco Desfiada', 'Pão de hambúrguer com carne de porco desfiada, molho barbecue, coleslaw e picles.', 11.99, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(12, 'Wrap de Salada de Atum', 'Tortilla com salada de atum, alface, cenoura ralada, pepino, azeitonas pretas e molho de iogurte.', 7.99, 'Unidade', 1, '2023-11-01 16:27:19', NULL, NULL),
-(13, 'Porção de Batata Frita', 'Porção generosa de batata frita crocante com molho de ketchup e maionese.', 6.99, 'Unidade', 1, '2023-11-01 16:37:56', NULL, NULL),
-(14, 'Anéis de Cebola', 'Porção de anéis de cebola empanados e crocantes com molho de barbecue.', 5.49, 'Unidade', 1, '2023-11-01 16:37:56', NULL, NULL),
-(15, 'Nuggets de Frango', 'Porção de nuggets de frango com molho de mostarda e mel.', 7.99, 'Unidade', 1, '2023-11-01 16:37:56', NULL, NULL),
-(16, 'Porção de Frango à Passarinho', 'Porção de pedaços crocantes de frango fritos com tempero especial.', 8.99, 'Unidade', 1, '2023-11-01 16:37:56', NULL, NULL),
-(17, 'Mandioca Frita', 'Porção de mandioca frita com molho de pimenta.', 6.49, 'Unidade', 1, '2023-11-01 16:37:56', NULL, NULL),
-(18, 'Porção de Onion Rings', 'Porção de cebolas empanadas em formato de anéis com molho de queijo cheddar.', 5.99, 'Unidade', 1, '2023-11-01 16:37:56', NULL, NULL),
-(19, 'Coca-Cola 300ml', 'Lata de Coca-Cola gelada, 300ml.', 3.5, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(20, 'Coca-Cola 600ml', 'Garrafa de Coca-Cola gelada, 600ml.', 5.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(21, 'Coca-Cola 1 Litro', 'Garrafa de Coca-Cola gelada, 1 litro.', 7.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(22, 'Coca-Cola 1,5 Litros', 'Garrafa de Coca-Cola gelada, 1,5 litros.', 9.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(23, 'Coca-Cola 2 Litros', 'Garrafa de Coca-Cola gelada, 2 litros.', 11.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(24, 'Guaraná Antártica 300ml', 'Garrafa de Guaraná Antártica gelada, 300ml.', 3, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(25, 'Guaraná Antártica 600ml', 'Garrafa de Guaraná Antártica gelada, 600ml.', 5.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(26, 'Guaraná Antártica 1 Litro', 'Garrafa de Guaraná Antártica gelada, 1 litro.', 7.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(27, 'Guaraná Antártica 1,5 Litros', 'Garrafa de Guaraná Antártica gelada, 1,5 litros.', 9.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(28, 'Guaraná Antártica 2 Litros', 'Garrafa de Guaraná Antártica gelada, 2 litros.', 11.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(29, 'Fanta Laranja 600ml', 'Garrafa de Fanta Laranja gelada, 600ml.', 5.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(30, 'Fanta Laranja 1 Litro', 'Garrafa de Fanta Laranja gelada, 1 litro.', 7.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(31, 'Fanta Laranja 1,5 Litros', 'Garrafa de Fanta Laranja gelada, 1,5 litros.', 9.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(32, 'Fanta Laranja 2 Litros', 'Garrafa de Fanta Laranja gelada, 2 litros.', 11.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(33, 'Fanta Uva 600ml', 'Garrafa de Fanta Uva gelada, 600ml.', 5.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(34, 'Fanta Uva 1 Litro', 'Garrafa de Fanta Uva gelada, 1 litro.', 7.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(35, 'Fanta Uva 1,5 Litros', 'Garrafa de Fanta Uva gelada, 1,5 litros.', 9.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(36, 'Fanta Uva 2 Litros', 'Garrafa de Fanta Uva gelada, 2 litros.', 11.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(37, 'Café Expresso', 'Café espresso forte e encorpado, 50ml.', 2.5, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(38, 'Água Mineral sem Gás', 'Garrafa de água mineral sem gás, 500ml.', 2, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(39, 'Água Mineral com Gás', 'Garrafa de água mineral sem gás, 500ml.', 3, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(40, 'Chá Gelado de Pêssego', 'Chá gelado refrescante de pêssego, 400ml.', 4.49, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(41, 'Chá Gelado de Mate', 'Chá gelado refrescante de Mate, 400ml.', 4.49, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(42, 'Suco de Laranja 300ml', 'Suco de laranja da fruta, gelado, 300ml.', 4.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(43, 'Suco de Laranja 500ml', 'Suco de laranja da fruta, gelado, 500ml.', 6.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(44, 'Suco de Laranja 1 Litro', 'Suco de laranja da fruta, gelado, 1 litro.', 11.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(45, 'Suco de Morango 300ml', 'Suco de morango da polpa, 300ml.', 4.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(46, 'Suco de Morango 500ml', 'Suco de morango da polpa, 500ml.', 6.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(47, 'Suco de Morango 1 Litro', 'Suco de morango da polpa, 1 litro.', 11.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(48, 'Suco de Abacaxi  300ml', 'Suco de abacaxi da polpa, 300ml.', 4.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(49, 'Suco de Abacaxi  500ml', 'Suco de abacaxi da polpa, 500ml.', 6.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(50, 'Suco de Abacaxi  1 Litro', 'Suco de abacaxi da polpa, 1 litro.', 11.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(51, 'Suco de Maçã  300ml', 'Suco de maçã da polpa, 300ml.', 4.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(52, 'Suco de Maçã  500ml', 'Suco de maçã da polpa, 500ml.', 6.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(53, 'Suco de Maçã 1 Litro', 'Suco de maçã da polpa, 1 litro.', 11.99, 'Unidade', 1, '2023-11-01 16:38:16', NULL, NULL),
-(54, 'Açaí', 'Açaí agranel', 50.55, 'Kilo', 1, '2023-11-01 16:42:19', NULL, NULL);
+INSERT INTO `produtos` (`id`, `nome`, `descricao`, `valor_un`, `unidade_medida`, `disponivel`, `categoria`, `criacao_data`, `alteracao_data`, `exclusao_data`, `imagem`) VALUES
+(1, 'Sanduíche de Frango', 'Pão de hambúrguer com filé de frango grelhado, alface, tomate, queijo e maionese.', 9.99, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/36879182/pexels-photo-36879182.jpeg'),
+(2, 'Hamburguer Clássico', 'Pão de hambúrguer com carne bovina, queijo cheddar, alface, tomate, cebola, picles e maionese.', 10.99, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/36007382/pexels-photo-36007382.jpeg'),
+(3, 'Sanduíche Vegetariano', 'Pão integral com hambúrguer vegetariano, alface, tomate, cebola roxa, abacate e molho de iogurte.', 8.99, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/14410236/pexels-photo-14410236.jpeg'),
+(4, 'Cachorro-Quente Especial', 'Pão de cachorro-quente com salsicha, chilli, cebola caramelizada, queijo derretido e molho barbecue.', 7.99, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/29476591/pexels-photo-29476591.jpeg'),
+(5, 'Frango Grelhado Wrap', 'Tortilla com peito de frango grelhado, alface, cenoura ralada, molho de iogurte e mostarda.', 8.49, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/10027451/pexels-photo-10027451.jpeg'),
+(6, 'Sanduíche de Peixe', 'Pão de hambúrguer com filé de peixe empanado, alface, tomate e molho tártaro.', 11.99, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/39042551/pexels-photo-39042551.jpeg'),
+(7, 'Wrap de Frango Caesar', 'Tortilla com peito de frango grelhado, alface romana, queijo parmesão, croutons e molho Caesar.', 9.49, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/10027451/pexels-photo-10027451.jpeg'),
+(8, 'Hamburguer Duplo com Bacon', 'Pão de hambúrguer com dois hambúrgueres de carne bovina, queijo, bacon, alface, tomate e molho especial.', 12.99, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/15010285/pexels-photo-15010285.jpeg'),
+(9, 'Sanduíche de Peru e Abacate', 'Pão integral com peito de peru, abacate, alface, tomate, cebola roxa e maionese de mostarda e mel.', 10.99, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/12662689/pexels-photo-12662689.jpeg'),
+(10, 'Panini de Presunto e Queijo', 'Pão ciabatta com presunto, queijo suíço, rúcula e mostarda Dijon.', 8.49, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/5555754/pexels-photo-5555754.jpeg'),
+(11, 'Sanduíche de Carne de Porco Desfiada', 'Pão de hambúrguer com carne de porco desfiada, molho barbecue, coleslaw e picles.', 11.99, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/34495401/pexels-photo-34495401.jpeg'),
+(12, 'Wrap de Salada de Atum', 'Tortilla com salada de atum, alface, cenoura ralada, pepino, azeitonas pretas e molho de iogurte.', 7.99, 'Unidade', 1, 'Lanches', '2023-11-01 16:27:19', NULL, NULL, 'https://images.pexels.com/photos/9026808/pexels-photo-9026808.jpeg'),
+(13, 'Porção de Batata Frita', 'Porção generosa de batata frita crocante com molho de ketchup e maionese.', 6.99, 'Unidade', 1, 'Acompanhamentos', '2023-11-01 16:37:56', NULL, NULL, 'https://images.pexels.com/photos/15754939/pexels-photo-15754939.jpeg'),
+(14, 'Anéis de Cebola', 'Porção de anéis de cebola empanados e crocantes com molho de barbecue.', 5.49, 'Unidade', 1, 'Acompanhamentos', '2023-11-01 16:37:56', NULL, NULL, 'https://images.pexels.com/photos/40646661/pexels-photo-40646661.jpeg'),
+(15, 'Nuggets de Frango', 'Porção de nuggets de frango com molho de mostarda e mel.', 7.99, 'Unidade', 1, 'Acompanhamentos', '2023-11-01 16:37:56', NULL, NULL, 'https://images.pexels.com/photos/39853099/pexels-photo-39853099.jpeg'),
+(16, 'Porção de Frango à Passarinho', 'Porção de pedaços crocantes de frango fritos com tempero especial.', 8.99, 'Unidade', 1, 'Acompanhamentos', '2023-11-01 16:37:56', NULL, NULL, 'https://images.pexels.com/photos/9872916/pexels-photo-9872916.jpeg'),
+(17, 'Mandioca Frita', 'Porção de mandioca frita com molho de pimenta.', 6.49, 'Unidade', 1, 'Acompanhamentos', '2023-11-01 16:37:56', NULL, NULL, 'https://images.pexels.com/photos/37100342/pexels-photo-37100342.jpeg'),
+(18, 'Porção de Onion Rings', 'Porção de cebolas empanadas em formato de anéis com molho de queijo cheddar.', 5.99, 'Unidade', 1, 'Acompanhamentos', '2023-11-01 16:37:56', NULL, NULL, 'https://images.pexels.com/photos/40646661/pexels-photo-40646661.jpeg'),
+(19, 'Coca-Cola 300ml', 'Lata de Coca-Cola gelada, 300ml.', 3.5, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/11256166/pexels-photo-11256166.jpeg'),
+(20, 'Coca-Cola 600ml', 'Garrafa de Coca-Cola gelada, 600ml.', 5.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/11256166/pexels-photo-11256166.jpeg'),
+(21, 'Coca-Cola 1 Litro', 'Garrafa de Coca-Cola gelada, 1 litro.', 7.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/11256166/pexels-photo-11256166.jpeg'),
+(22, 'Coca-Cola 1,5 Litros', 'Garrafa de Coca-Cola gelada, 1,5 litros.', 9.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/11256166/pexels-photo-11256166.jpeg'),
+(23, 'Coca-Cola 2 Litros', 'Garrafa de Coca-Cola gelada, 2 litros.', 11.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/11256166/pexels-photo-11256166.jpeg'),
+(24, 'Guaraná Antártica 300ml', 'Garrafa de Guaraná Antártica gelada, 300ml.', 3, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/32183186/pexels-photo-32183186.jpeg'),
+(25, 'Guaraná Antártica 600ml', 'Garrafa de Guaraná Antártica gelada, 600ml.', 5.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/32183186/pexels-photo-32183186.jpeg'),
+(26, 'Guaraná Antártica 1 Litro', 'Garrafa de Guaraná Antártica gelada, 1 litro.', 7.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/32183186/pexels-photo-32183186.jpeg'),
+(27, 'Guaraná Antártica 1,5 Litros', 'Garrafa de Guaraná Antártica gelada, 1,5 litros.', 9.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/32183186/pexels-photo-32183186.jpeg'),
+(28, 'Guaraná Antártica 2 Litros', 'Garrafa de Guaraná Antártica gelada, 2 litros.', 11.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/32183186/pexels-photo-32183186.jpeg'),
+(29, 'Fanta Laranja 600ml', 'Garrafa de Fanta Laranja gelada, 600ml.', 5.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/26791665/pexels-photo-26791665.jpeg'),
+(30, 'Fanta Laranja 1 Litro', 'Garrafa de Fanta Laranja gelada, 1 litro.', 7.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/26791665/pexels-photo-26791665.jpeg'),
+(31, 'Fanta Laranja 1,5 Litros', 'Garrafa de Fanta Laranja gelada, 1,5 litros.', 9.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/26791665/pexels-photo-26791665.jpeg'),
+(32, 'Fanta Laranja 2 Litros', 'Garrafa de Fanta Laranja gelada, 2 litros.', 11.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/26791665/pexels-photo-26791665.jpeg'),
+(33, 'Fanta Uva 600ml', 'Garrafa de Fanta Uva gelada, 600ml.', 5.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/14064559/pexels-photo-14064559.jpeg'),
+(34, 'Fanta Uva 1 Litro', 'Garrafa de Fanta Uva gelada, 1 litro.', 7.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/14064559/pexels-photo-14064559.jpeg'),
+(35, 'Fanta Uva 1,5 Litros', 'Garrafa de Fanta Uva gelada, 1,5 litros.', 9.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/14064559/pexels-photo-14064559.jpeg'),
+(36, 'Fanta Uva 2 Litros', 'Garrafa de Fanta Uva gelada, 2 litros.', 11.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/14064559/pexels-photo-14064559.jpeg'),
+(37, 'Café Expresso', 'Café espresso forte e encorpado, 50ml.', 2.5, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/27860686/pexels-photo-27860686.jpeg'),
+(38, 'Água Mineral sem Gás', 'Garrafa de água mineral sem gás, 500ml.', 2, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/31699476/pexels-photo-31699476.jpeg'),
+(39, 'Água Mineral com Gás', 'Garrafa de água mineral sem gás, 500ml.', 3, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/31699476/pexels-photo-31699476.jpeg'),
+(40, 'Chá Gelado de Pêssego', 'Chá gelado refrescante de pêssego, 400ml.', 4.49, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/11009226/pexels-photo-11009226.jpeg'),
+(41, 'Chá Gelado de Mate', 'Chá gelado refrescante de Mate, 400ml.', 4.49, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/11009226/pexels-photo-11009226.jpeg'),
+(42, 'Suco de Laranja 300ml', 'Suco de laranja da fruta, gelado, 300ml.', 4.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/14510445/pexels-photo-14510445.jpeg'),
+(43, 'Suco de Laranja 500ml', 'Suco de laranja da fruta, gelado, 500ml.', 6.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/14510445/pexels-photo-14510445.jpeg'),
+(44, 'Suco de Laranja 1 Litro', 'Suco de laranja da fruta, gelado, 1 litro.', 11.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/14510445/pexels-photo-14510445.jpeg'),
+(45, 'Suco de Morango 300ml', 'Suco de morango da polpa, 300ml.', 4.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/17612783/pexels-photo-17612783.jpeg'),
+(46, 'Suco de Morango 500ml', 'Suco de morango da polpa, 500ml.', 6.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/17612783/pexels-photo-17612783.jpeg'),
+(47, 'Suco de Morango 1 Litro', 'Suco de morango da polpa, 1 litro.', 11.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/17612783/pexels-photo-17612783.jpeg'),
+(48, 'Suco de Abacaxi  300ml', 'Suco de abacaxi da polpa, 300ml.', 4.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/5146439/pexels-photo-5146439.jpeg'),
+(49, 'Suco de Abacaxi  500ml', 'Suco de abacaxi da polpa, 500ml.', 6.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/5146439/pexels-photo-5146439.jpeg'),
+(50, 'Suco de Abacaxi  1 Litro', 'Suco de abacaxi da polpa, 1 litro.', 11.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/5146439/pexels-photo-5146439.jpeg'),
+(51, 'Suco de Maçã  300ml', 'Suco de maçã da polpa, 300ml.', 4.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/8228301/pexels-photo-8228301.jpeg'),
+(52, 'Suco de Maçã  500ml', 'Suco de maçã da polpa, 500ml.', 6.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/8228301/pexels-photo-8228301.jpeg'),
+(53, 'Suco de Maçã 1 Litro', 'Suco de maçã da polpa, 1 litro.', 11.99, 'Unidade', 1, 'Bebidas', '2023-11-01 16:38:16', NULL, NULL, 'https://images.pexels.com/photos/8228301/pexels-photo-8228301.jpeg'),
+(54, 'Açaí', 'Açaí agranel', 50.55, 'Kilo', 1, 'Lanches', '2023-11-01 16:42:19', NULL, NULL, 'https://images.pexels.com/photos/8465241/pexels-photo-8465241.jpeg');
 
 -- --------------------------------------------------------
 
@@ -2072,6 +2074,48 @@ at.valor_desconto,
 from pagamentos as pag where pag.atendimentos_id = at.id) as valor_pago,
 at.pagamento_data
 from atendimentos as at;
+
+
+CREATE TABLE IF NOT EXISTS `restaurante`.`entregas` (
+  `id` BIGINT(20) NOT NULL,
+  `atendimentos_id` INT(10) UNSIGNED NOT NULL,
+  `pagamentos_tipos_id` INT(11) NOT NULL,
+  `entregador_id` INT(10) UNSIGNED NOT NULL,
+  `nome_solicitante` VARCHAR(100) NOT NULL,
+  `contato_solicitante` VARCHAR(20) NOT NULL,
+  `logradouro` VARCHAR(100) NULL DEFAULT NULL,
+  `numero` VARCHAR(100) NULL DEFAULT NULL,
+  `setor` VARCHAR(100) NULL DEFAULT NULL,
+  `cidade` VARCHAR(100) NULL DEFAULT NULL,
+  `cep` VARCHAR(20) NULL DEFAULT NULL,
+  `complemento` VARCHAR(100) NULL DEFAULT NULL,
+  `referencia` VARCHAR(100) NULL DEFAULT NULL,
+  `tipo_entrega` ENUM('Entrega', 'Retirada') NULL DEFAULT NULL,
+  `tipo_pagamento` ENUM('Adiantado', 'Na Entrega') NULL DEFAULT NULL,
+  `forma_pagamento` VARCHAR(100) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  INDEX `fk_entregas_pagamentos_tipos1_idx` (`pagamentos_tipos_id` ASC) VISIBLE,
+  INDEX `fk_entregas_atendimentos1_idx` (`atendimentos_id` ASC) VISIBLE,
+  CONSTRAINT `fk_entregas_pagamentos_tipos1`
+    FOREIGN KEY (`pagamentos_tipos_id`)
+    REFERENCES `restaurante`.`pagamentos_tipos` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+   CONSTRAINT `fk_entregas_entregador1`
+    FOREIGN KEY (`entregador_id`)
+    REFERENCES `restaurante`.`pessoas` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_entregas_atendimentos1`
+    FOREIGN KEY (`atendimentos_id`)
+    REFERENCES `restaurante`.`atendimentos` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB
+DEFAULT CHARACTER SET = utf8;
+
+
+
 
 COMMIT;
 

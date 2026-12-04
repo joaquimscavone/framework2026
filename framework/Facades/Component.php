@@ -21,6 +21,7 @@ class Component
     public function render(array $data = [])
     {
         $view_path = view_path($this->view);
+        $data = array_merge($this->data, $data);
         if (file_exists($view_path)) {
             return $this->getContentViewFile($view_path, $data);
         }

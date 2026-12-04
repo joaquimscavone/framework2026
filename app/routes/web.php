@@ -12,3 +12,7 @@ Router::get('/perfil',[LoginController::class,'perfil'])->name('perfil')->middle
 
 Router::get('/',[ListarUsuariosController::class,'listar'])->name('home')->middleware(['auth']);
 Router::get('/usuario/{id}',[ListarUsuariosController::class,'detalhes'])->name('usuarios.detalhes')->middleware(['auth']);
+
+
+Router::get('/delivery',[App\Controllers\Delivery\PedidoController::class,'index'])->name('delivery');
+Router::post('/delivery',[App\Controllers\Delivery\PedidoController::class,'create'])->name('delivery.create');

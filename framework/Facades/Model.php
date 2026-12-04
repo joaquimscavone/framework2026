@@ -177,6 +177,10 @@ abstract Class Model {
         return null;
     }
 
+    public function toArray(){
+        return $this->data;
+    }
+
 
     
 

@@ -6,4 +6,6 @@ return [
     'adminlte' => ['script'=>asset('js/adminlte.js'),'use'=>true],
     'overlay_scrollbars' => ['script'=>asset('projeto/js/overlay_scrollbars.js'),'use'=>true],
     'toast' => asset('projeto/js/toast.js'),
+    'jquery' => ['script'=>'https://code.jquery.com/jquery-3.7.1.min.js','use'=>false, 'crossorigin'=>'anonymous'],
+    'delivery' => asset('projeto/js/delivery.js'),
 ];

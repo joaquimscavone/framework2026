@@ -10,7 +10,9 @@ class Produto extends Model
         'descricao',
         'valor_un',
         'unidade_medida',
-        'disponivel'
+        'disponivel',
+        'imagem',
+        'categoria'
     ];
 
     
